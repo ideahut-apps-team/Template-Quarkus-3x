@@ -160,9 +160,9 @@ config:
     #
     redis:
         primary:
-            connectionString: "redis://<HOST>:<PORT>/0"
+            connectionString: "redis://127.0.0.1:6379/0"
         access:
-            connectionString: "redis://<HOST>:<PORT>/1"
+            connectionString: "redis://127.0.0.1:6379/1"
                 
     #
     # ADMIN
@@ -334,8 +334,8 @@ config:
     mail:
         host: 'smtp.gmail.com'
         port: 587
-        username: '<USERNAME>'
-        password: '<PASSWORD>'
+        username: 'socrates.apps.team@gmail.com'
+        password: 'csbyvmyazduwlamw'
         properties:
             mail.smtp.host: smtp.gmail.com
             mail.smtp.ssl.trust: smtp.gmail.com

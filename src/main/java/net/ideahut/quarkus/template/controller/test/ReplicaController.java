@@ -47,7 +47,7 @@ class ReplicaController {
 	public Result sqlInformationReplica() {
 		TrxManagerInfo trxManagerInfo = entityTrxManager.getDefaultTrxManagerInfo();
 		EntityInfo entityInfo = trxManagerInfo.getEntityInfo(Information.class);
-		List<String> sqls = EntityReplica.getSQL(entityInfo, 2);
+		List<String> sqls = EntityReplica.sql(entityInfo, 2);
 		return Result.success(sqls);
 	}
 	
@@ -67,7 +67,7 @@ class ReplicaController {
 		TrxManagerInfo trxManagerInfo = entityTrxManager.getDefaultTrxManagerInfo();
 		EntityInfo entityInfo = trxManagerInfo.getEntityInfo(InformationLink.class);
 		EntityInfo refEntityInfo = trxManagerInfo.getEntityInfo(Information.class);
-		List<String> sqls = EntityReplica.getSQL(entityInfo, 2, refEntityInfo);
+		List<String> sqls = EntityReplica.sql(entityInfo, 2, refEntityInfo);
 		return Result.success(sqls);
 	}
 	
