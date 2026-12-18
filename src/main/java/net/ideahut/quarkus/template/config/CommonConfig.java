@@ -27,7 +27,6 @@ import net.ideahut.quarkus.template.app.AppProperties;
 
 class CommonConfig {
 	
-	
 	/*
 	 * DATA MAPPER
 	 */

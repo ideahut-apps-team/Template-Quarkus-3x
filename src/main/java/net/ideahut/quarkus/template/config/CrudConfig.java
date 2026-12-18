@@ -16,7 +16,7 @@ import net.ideahut.quarkus.entity.EntityInfo;
 import net.ideahut.quarkus.entity.EntityTrxManager;
 import net.ideahut.quarkus.entity.TrxManagerInfo;
 import net.ideahut.quarkus.helper.ErrorHelper;
-import net.ideahut.quarkus.helper.ObjectHelper;
+import net.ideahut.quarkus.helper.ReflectHelper;
 import net.ideahut.quarkus.helper.StringHelper;
 import net.ideahut.quarkus.mapper.DataMapper;
 import net.ideahut.quarkus.template.Application;
@@ -88,7 +88,7 @@ class CrudConfig {
 		} else {
 			// CrudResource berdasarkan nama class yang didefinisikan di CrudRequest (DEVELOPMENT)
 			return (manager, name) -> {
-				Class<?> clazz = ObjectHelper.safeClassOf(Application.Package.APPLICATION + ".entity." + name);
+				Class<?> clazz = ReflectHelper.safeClassOf(Application.Package.APPLICATION + ".entity." + name);
 				ErrorHelper.throwNull(clazz, () -> StringHelper.format("Entity class not found, name: {}", name));
 				TrxManagerInfo trxManagerInfo = TrxManagerInfo.getTrxManagerInfo(entityTrxManager, manager);
 				ErrorHelper.throwNull(trxManagerInfo, () -> StringHelper.format("TrxManagerInfo not found, manager: {}", manager));

@@ -13,9 +13,9 @@ class TrxManagerPrimaryConfig {
 	
 	static final String PREFIX = "primary";
 	
-	@DefaultBean
 	@ApplicationScoped
 	@Named(PREFIX + "EntityManagerFactory")
+	@DefaultBean
 	EntityManagerFactory entityManagerFactory(
 		AppProperties appProperties
 	) {
@@ -30,9 +30,9 @@ class TrxManagerPrimaryConfig {
 		);
 	}
 	
-	@DefaultBean
 	@ApplicationScoped
 	@Named(PREFIX + "TransactionManager")
+	@DefaultBean
 	PlatformTransactionManager transactionManager(
 		@Named(PREFIX + "EntityManagerFactory")	
 		EntityManagerFactory entityManagerFactory	

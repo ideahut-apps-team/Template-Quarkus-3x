@@ -1,6 +1,5 @@
 package net.ideahut.quarkus.template.controller;
 
-
 import com.fasterxml.jackson.databind.JsonNode;
 
 import jakarta.inject.Inject;

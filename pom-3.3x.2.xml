@@ -21,6 +21,7 @@
 		<surefire-plugin.version>3.5.4</surefire-plugin.version>
 		<version.ideahut>26.12.12</version.ideahut>
 
+		<version.apache-poi>5.5.0</version.apache-poi>
 		<version.commons-beanutils>1.11.0</version.commons-beanutils>
 		<version.commons-dbcp2>2.10.0</version.commons-dbcp2>
 		<version.hessian>4.0.66</version.hessian>
@@ -258,13 +259,29 @@
 
 
 		<!-- JASPER REPORT -->
-		<!--
 		<dependency>
 		    <groupId>net.sf.jasperreports</groupId>
 		    <artifactId>jasperreports</artifactId>
 		    <version>${version.jasperreports}</version>
 		</dependency>
-		-->
+		<dependency>
+		    <groupId>net.sf.jasperreports</groupId>
+		    <artifactId>jasperreports-fonts</artifactId>
+		    <version>${version.jasperreports}</version>
+		</dependency>
+		
+		
+		<!-- POI -->
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi</artifactId>
+			<version>${version.apache-poi}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-ooxml</artifactId>
+			<version>${version.apache-poi}</version>
+		</dependency>
 		
 		
 		<!-- BYTE BUDDY -->
@@ -429,9 +446,14 @@
 	            <quarkus.native.additional-build-args>
 					-Ob,
 					-march=compatibility,
-					-J-Xmx9g,
+					-J-XX:-UseParallelGC,
+					-J-XX:+UseG1GC,
+					-J-Xmx6g,
 					-R:MaxHeapSize=512m,
 	                -H:+ReportExceptionStackTraces,
+	                -H:+ReportUnsupportedElementsAtRuntime,
+	                -H:+SharedArenaSupport,
+	                --parallelism=4,
 	                --verbose,
 	                --no-fallback,
 	                --allow-incomplete-classpath,
@@ -440,13 +462,16 @@
 	                --initialize-at-run-time=net.ideahut.quarkus,
                     --initialize-at-build-time=net.ideahut.quarkus.admin,
                     --initialize-at-build-time=net.ideahut.quarkus.api,
+                    --initialize-at-build-time=net.ideahut.quarkus.entity,
                     --initialize-at-build-time=net.ideahut.quarkus.init,
+                    --initialize-at-build-time=net.ideahut.quarkus.invoker,
+                    --initialize-at-build-time=net.ideahut.quarkus.mapper,
                     --initialize-at-build-time=net.ideahut.quarkus.object,
+                    --initialize-at-build-time=net.ideahut.quarkus.rest,
                     --initialize-at-build-time=net.ideahut.quarkus.support,
-	                --initialize-at-build-time=com.fasterxml,
-                    --initialize-at-build-time=com.fasterxml.jackson.databind,
-                    --initialize-at-run-time=org.hibernate.type.format.jackson.Jackson3JsonFormatMapper,
-	                --initialize-at-run-time=io.jsonwebtoken,
+                    --initialize-at-build-time=tools.jackson,
+	                --initialize-at-build-time=tools.jackson.databind,
+                    --initialize-at-run-time=io.jsonwebtoken,
 	                --initialize-at-build-time=io.vertx.core,
                     --initialize-at-run-time=com.sun.jmx,
                     --initialize-at-build-time=com.sun.jmx.mbeanserver,
@@ -459,9 +484,11 @@
                     --initialize-at-run-time=org.jose4j,
                     --initialize-at-run-time=oracle.jdbc.driver.AbstractShardingConnection,
                     --initialize-at-run-time=org.hibernate.dialect.OracleOsonJacksonHelper$FactoryHolder,
+                    --initialize-at-run-time=org.hibernate.dialect.type.internal.OracleOsonJacksonHelper$FactoryHolder,
                     --initialize-at-run-time=org.hibernate.type.format.jakartajson.JakartaJsonIntegration,
                     --initialize-at-run-time=org.hibernate.dialect.OracleOsonJdbcType,
                     --initialize-at-run-time=org.hibernate.type.format.jakartajson,
+                    --initialize-at-run-time=org.hibernate.type.format.jackson.Jackson3JsonFormatMapper,
                     --initialize-at-run-time=org.hibernate.type.format.jackson.Jackson3XmlFormatMapper,
                     --initialize-at-run-time=java.rmi.server.ObjID,
 					--initialize-at-run-time=sun.rmi.transport.ObjectTable,
@@ -470,6 +497,7 @@
 					--initialize-at-run-time=sun.rmi.registry.RegistryImpl,
 					--initialize-at-run-time=sun.rmi.transport.DGCImpl,
 					--initialize-at-run-time=sun.rmi.transport.DGCClient,
+					--initialize-at-run-time=net.sf.jasperreports.engine.export.JRXlsExporter,
 	                --initialize-at-build-time=net.ideahut.quarkus.template,
                     --initialize-at-build-time=net.ideahut.quarkus.template.config.WebConfig$ResponseFilter_ClientProxy,
                     --initialize-at-build-time=net.ideahut.quarkus.template.config.WebConfig$RequestFilter_ClientProxy              
@@ -481,7 +509,7 @@
 				<!-- IDEAHUT PATCH -->
 				<dependency>
 		    		<groupId>net.ideahut</groupId>
-					<artifactId>Patch-Quarkus-3x</artifactId>
+					<artifactId>Patch-Quarkus-Native</artifactId>
 					<version>1.0.0</version>
 					<exclusions>
         				<exclusion>

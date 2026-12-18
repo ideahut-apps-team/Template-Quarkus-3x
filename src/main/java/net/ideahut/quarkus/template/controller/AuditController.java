@@ -17,6 +17,7 @@ import net.ideahut.quarkus.audit.AuditHandler;
 import net.ideahut.quarkus.audit.AuditRequest;
 import net.ideahut.quarkus.helper.ErrorHelper;
 import net.ideahut.quarkus.helper.ObjectHelper;
+import net.ideahut.quarkus.helper.ReflectHelper;
 import net.ideahut.quarkus.helper.StringHelper;
 import net.ideahut.quarkus.helper.WebHelper;
 import net.ideahut.quarkus.object.Page;
@@ -48,9 +49,9 @@ class AuditController {
 		AuditRequest auditRequest = auditHandler.getRequest(data);
 		String entity = ObjectHelper.useOrDefault(auditRequest.getEntity(), "").trim();
 		if (!StringHelper.isEmpty(entity) && auditRequest.getClassOfEntity() == null) {
-			Class<?> classOfEntity = ObjectHelper.safeClassOf(entity);
+			Class<?> classOfEntity = ReflectHelper.safeClassOf(entity);
 			if (classOfEntity == null) {
-				classOfEntity = ObjectHelper.safeClassOf(Application.Package.APPLICATION + ".entity." + entity);
+				classOfEntity = ReflectHelper.safeClassOf(Application.Package.APPLICATION + ".entity." + entity);
 			}
 			ErrorHelper.throwNull(classOfEntity, () -> "Entity not found: " + entity);
 			auditRequest.setClassOfEntity(classOfEntity);

@@ -10,7 +10,6 @@ import org.apache.commons.io.FileUtils;
 
 import lombok.extern.slf4j.Slf4j;
 import net.ideahut.quarkus.helper.NativeImageHelper;
-import net.ideahut.quarkus.module.ModuleApi;
 import net.ideahut.quarkus.object.SetString;
 import net.ideahut.quarkus.serializer.DataMapperBinarySerializer;
 import net.ideahut.quarkus.serializer.HessianBinarySerializer;
@@ -48,7 +47,6 @@ public class NativeConfig {
 		));
 		
 		Set<Class<?>> classes = new LinkedHashSet<>(NativeImageHelper.convertToClasses(names));
-		NativeImageHelper.addToClasses(classes, true, ModuleApi.getDefaultApiRoleGates().toArray(new Class<?>[0]));
 		NativeImageHelper.addToClasses(classes, true,
 			DataMapperBinarySerializer.class,
 			JdkBinarySerializer.class,

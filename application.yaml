@@ -41,6 +41,9 @@ quarkus:
             enabled: true
             format: '%d %p [%X{traceId}] %C(%M:%L) : %m%n'
             level: TRACE
+        category:
+            org.hibernate.session.metrics: 
+                level: DEBUG
 
 #
 # CONFIG
@@ -160,9 +163,9 @@ config:
     #
     redis:
         primary:
-            connectionString: "redis://127.0.0.1:6379/0"
+            connectionString: "redis://<HOST>:<PORT>/0"
         access:
-            connectionString: "redis://127.0.0.1:6379/1"
+            connectionString: "redis://<HOST>:<PORT>/1"
                 
     #
     # ADMIN
@@ -334,8 +337,8 @@ config:
     mail:
         host: 'smtp.gmail.com'
         port: 587
-        username: 'socrates.apps.team@gmail.com'
-        password: 'csbyvmyazduwlamw'
+        username: '<USERNAME>'
+        password: '<PASSWORD>'
         properties:
             mail.smtp.host: smtp.gmail.com
             mail.smtp.ssl.trust: smtp.gmail.com
@@ -420,13 +423,16 @@ config:
                 #- net.ideahut.quarkus.api.entity.ApiCrud
                 #- net.ideahut.quarkus.api.entity.ApiCrudExclude
                 #- net.ideahut.quarkus.api.entity.ApiCrudField
+                #- net.ideahut.quarkus.api.entity.ApiGate
+                #- net.ideahut.quarkus.api.entity.ApiGateParam
                 #- net.ideahut.quarkus.api.entity.ApiItemCrud
                 #- net.ideahut.quarkus.api.entity.ApiItemRequest
                 #- net.ideahut.quarkus.api.entity.ApiProvider
-                #- net.ideahut.quarkus.api.entity.ApiProviderConfig
                 #- net.ideahut.quarkus.api.entity.ApiProviderCrud
                 #- net.ideahut.quarkus.api.entity.ApiProviderCrudAction
                 #- net.ideahut.quarkus.api.entity.ApiProviderCrudFilter
+                #- net.ideahut.quarkus.api.entity.ApiProviderGate
+                #- net.ideahut.quarkus.api.entity.ApiProviderGateConfig
                 #- net.ideahut.quarkus.api.entity.ApiProviderHost
                 #- net.ideahut.quarkus.api.entity.ApiProviderRequest
                 #- net.ideahut.quarkus.api.entity.ApiRole
@@ -434,7 +440,7 @@ config:
                 #- net.ideahut.quarkus.api.entity.ApiRoleCrudAction
                 #- net.ideahut.quarkus.api.entity.ApiRoleCrudFilter
                 #- net.ideahut.quarkus.api.entity.ApiRoleRequest
-                
+
                 # JOB
                 #- net.ideahut.quarkus.job.entity.JobGroup
                 #- net.ideahut.quarkus.job.entity.JobInstance
@@ -442,14 +448,14 @@ config:
                 #- net.ideahut.quarkus.job.entity.JobTriggerConfig
                 #- net.ideahut.quarkus.job.entity.JobType
                 #- net.ideahut.quarkus.job.entity.JobTypeParam
-                
+
                 # MESSAGE
                 #- net.ideahut.quarkus.message.entity.Language
                 #- net.ideahut.quarkus.message.entity.Message
-                
+
                 # SYSPARAM
                 #- net.ideahut.quarkus.sysparam.entity.SysParam
-                
+
                 # APPLICATION
                 #- net.ideahut.quarkus.template.entity.AutoGenLongIdHardDel
                 #- net.ideahut.quarkus.template.entity.AutoGenStrIdHardDel

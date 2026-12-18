@@ -83,7 +83,7 @@
 ##
 
 ### Membuat Native Image
-* Pastikan [Patch 3x](https://github.com/ideahut-apps-team/Patch-Quarkus-3x) sudah diimplementasi. Dan tambahkan di _build arguments_:
+* Pastikan [Patch Native](https://github.com/ideahut-apps-team/Patch-Quarkus-Native) sudah diimplementasi. Dan tambahkan di _build arguments_:
     ```xml
     <profiles>
         <profile>
@@ -109,7 +109,7 @@
     * [Mandrel](https://github.com/graalvm/mandrel/releases)
 * Setup environment variable, seperti berikut:
     ```shell
-    export GRAALVM_HOME=/Library/Java/JavaVirtualMachines/aarch64/bellsoft-liberica-vm-full-openjdk25-25.0.4.1/Contents/Home
+    export GRAALVM_HOME=/Library/Java/JavaVirtualMachines/aarch64/bellsoft-liberica-vm-full-openjdk25-25.0.5.1/Contents/Home
     export JAVA_HOME=$GRAALVM_HOME
     export MAVEN_HOME=/opt/macdev/maven/3.9.16
     export PATH=$PATH:$GRAALVM_HOME/bin:$MAVEN_HOME/bin
@@ -121,36 +121,37 @@
 * Compile dan package.
     ```shell
     mvn \
-    -Dmaven.compiler.target=25 \
-    -Dmaven.compiler.source=25 \
-    -Dmaven.compiler.release=25 \
-    -Djava.version=25 \
-    -Dquarkus.package.type=uber-jar \
-    clean compile package
+	-Djava.version=25 \
+	-Dmaven.compiler.target=25 \
+	-Dmaven.compiler.source=25 \
+	-Dmaven.compiler.release=25 \
+	-Dquarkus.package.type=uber-jar \
+	clean compile package
     ```
 * Mengumpulkan metadata untuk __Native Image__. Ganti __'{profile}'__ dengan database yang digunakan. 
     ```shell
     $JAVA_HOME/bin/java \
-    -Dquarkus.aot.enabled=true \
-    -Dquarkus.config.locations=application.yaml,application-{profile}.yaml \
-    -Dideahut.system.properties=file:ideahut.properties \
-    -agentlib:native-image-agent=config-merge-dir=./src/main/resources/META-INF/native-image \
-    -jar target/Template-Quarkus-3x-1.0.0-runner.jar
+	-Dquarkus.aot.enabled=true \
+	-Dquarkus.config.locations=application.yaml,application-mysql.yaml \
+	-Dideahut.system.properties=file:ideahut.properties \
+	-Dideahut.invoker.type.default=REFLECT \
+	-agentlib:native-image-agent=config-merge-dir=./src/main/resources/META-INF/native-image \
+	-jar target/Template-Quarkus-3x-1.0.0-runner.jar
     ```
 * Menggabungkan _serialization_ ke metadata.
     ```shell
     $JAVA_HOME/bin/java \
-    -cp target/Template-Quarkus-3x-1.0.0-runner.jar \
-    net.ideahut.quarkus.template.config.NativeConfig
+	-cp target/Template-Quarkus-3x-1.0.0-runner.jar \
+	net.ideahut.quarkus.template.config.NativeConfig
     ```
 * Membuat __Native Image__.
     ```shell
     mvn \
-    -Dmaven.compiler.target=25 \
-    -Dmaven.compiler.source=25 \
-    -Dmaven.compiler.release=25 \
-    -Djava.version=25 \
-    clean compile package -Pnative -X
+	-Djava.version=25 \
+	-Dmaven.compiler.target=25 \
+	-Dmaven.compiler.source=25 \
+	-Dmaven.compiler.release=25 \
+	clean compile package -Pnative -X
     ```
 ##
 
@@ -167,8 +168,9 @@
 ### Template
 
 * [Quarkus 3x](https://github.com/ideahut-apps-team/Template-Quarkus-3x)
+* [Quarkus 4x](https://github.com/ideahut-apps-team/Template-Quarkus-4x)
 
 ##
 
 ### Patch
-* [Patch 3x](https://github.com/ideahut-apps-team/Patch-Quarkus-3x)
+* [Patch Native](https://github.com/ideahut-apps-team/Patch-Quarkus-Native)
