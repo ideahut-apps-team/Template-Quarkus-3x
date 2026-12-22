@@ -14760,6 +14760,8 @@
       "name" : "moduleVersion"
     } ]
   }, {
+    "type" : "java.lang.StackTraceElement[]"
+  }, {
     "type" : "java.lang.String",
     "fields" : [ {
       "name" : "CASE_INSENSITIVE_ORDER"
@@ -16044,6 +16046,8 @@
   }, {
     "type" : "java.lang.Throwable"
   }, {
+    "type" : "java.lang.Throwable[]"
+  }, {
     "type" : "java.lang.Void",
     "fields" : [ {
       "name" : "TYPE"
@@ -16174,13 +16178,9 @@
       "parameterTypes" : [ ]
     } ]
   }, {
-    "type" : "java.lang.reflect.Field[]"
-  }, {
     "type" : "java.lang.reflect.GenericDeclaration"
   }, {
     "type" : "java.lang.reflect.Method"
-  }, {
-    "type" : "java.lang.reflect.Method[]"
   }, {
     "type" : "java.lang.reflect.Parameter",
     "methods" : [ {
@@ -39822,9 +39822,9 @@
   }, {
     "type" : "net.ideahut.quarkus.invoker.ConstructorInvokerImpl",
     "fields" : [ {
-      "name" : "constructor"
+      "name" : "bridgeConstructor"
     }, {
-      "name" : "functionConstructor"
+      "name" : "constructor"
     }, {
       "name" : "handleConstructor"
     }, {
@@ -39924,9 +39924,11 @@
   }, {
     "type" : "net.ideahut.quarkus.invoker.FieldInvokerImpl",
     "fields" : [ {
-      "name" : "field"
+      "name" : "bridgeGetter"
     }, {
-      "name" : "functionField"
+      "name" : "bridgeSetter"
+    }, {
+      "name" : "field"
     }, {
       "name" : "handleGetter"
     }, {
@@ -39972,100 +39974,6 @@
       "parameterTypes" : [ "net.ideahut.quarkus.invoker.InvokerType", "java.lang.reflect.Field", "boolean" ]
     } ]
   }, {
-    "type" : "net.ideahut.quarkus.invoker.InvokerHelper",
-    "fields" : [ {
-      "name" : "HANDLE_PARAM"
-    }, {
-      "name" : "INVOKER_TYPE_CONSTRUCTOR"
-    }, {
-      "name" : "INVOKER_TYPE_DEFAULT"
-    }, {
-      "name" : "INVOKER_TYPE_FIELD"
-    }, {
-      "name" : "INVOKER_TYPE_METHOD"
-    }, {
-      "name" : "LAMBDA_PARAM"
-    }, {
-      "name" : "MT_CALL_SITE_CONSTRUCTOR"
-    }, {
-      "name" : "MT_CALL_SITE_METHOD"
-    }, {
-      "name" : "MT_CONSTRUCTOR"
-    }, {
-      "name" : "MT_DISPATCH_CONSTRUCTOR"
-    }, {
-      "name" : "MT_DISPATCH_METHOD"
-    }, {
-      "name" : "MT_GETTER"
-    }, {
-      "name" : "MT_METHOD"
-    }, {
-      "name" : "MT_SETTER"
-    }, {
-      "name" : "REFLECT_PARAM"
-    }, {
-      "name" : "constructorInvokerType"
-    }, {
-      "name" : "fieldInvokerType"
-    }, {
-      "name" : "methodInvokerType"
-    } ],
-    "methods" : [ {
-      "name" : "<init>",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "constructorInvokerType",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "dispatchConstructor",
-      "parameterTypes" : [ "java.lang.invoke.MethodHandle", "java.lang.Object[]" ]
-    }, {
-      "name" : "dispatchMethod",
-      "parameterTypes" : [ "java.lang.invoke.MethodHandle", "java.lang.Object", "java.lang.Object[]" ]
-    }, {
-      "name" : "fieldInvokerType",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "getInvokerType",
-      "parameterTypes" : [ "java.lang.String" ]
-    }, {
-      "name" : "methodInvokerType",
-      "parameterTypes" : [ ]
-    } ]
-  }, {
-    "type" : "net.ideahut.quarkus.invoker.InvokerParam",
-    "methods" : [ {
-      "name" : "functionConstructor",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "functionField",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "functionMethod",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "handleConstructor",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "handleGetter",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "handleMethod",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "handleSetter",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "invokerConstructor",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "invokerField",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "invokerMethod",
-      "parameterTypes" : [ ]
-    } ]
-  }, {
     "type" : "net.ideahut.quarkus.invoker.InvokerType",
     "fields" : [ {
       "name" : "$VALUES"
@@ -40076,7 +39984,7 @@
     }, {
       "name" : "REFLECT"
     }, {
-      "name" : "param"
+      "name" : "invokerParam"
     } ],
     "methods" : [ {
       "name" : "$values",
@@ -40085,34 +39993,7 @@
       "name" : "<init>",
       "parameterTypes" : [ "java.lang.String", "int", "net.ideahut.quarkus.invoker.InvokerParam" ]
     }, {
-      "name" : "functionConstructor",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "functionField",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "functionMethod",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "handleConstructor",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "handleGetter",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "handleMethod",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "handleSetter",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "invokerConstructor",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "invokerField",
-      "parameterTypes" : [ ]
-    }, {
-      "name" : "invokerMethod",
+      "name" : "getInvokerParam",
       "parameterTypes" : [ ]
     }, {
       "name" : "valueOf",
@@ -40169,7 +40050,7 @@
   }, {
     "type" : "net.ideahut.quarkus.invoker.MethodInvokerImpl",
     "fields" : [ {
-      "name" : "functionMethod"
+      "name" : "bridgeMethod"
     }, {
       "name" : "handleMethod"
     }, {

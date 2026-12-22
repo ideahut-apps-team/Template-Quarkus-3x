@@ -19,7 +19,7 @@
     pom-3.3x.2.xml
     ```
 * Pastikan artifact yang digunakan sesuai dengan versi Quarkus (lihat tabel artifact di atas).
-* Edit file __pom.xml__ dengan mengubah versi __'quarkus.platform.version'__ sesuai dengan versi yang diinginkan.
+* Edit file __pom.xml__ dengan mengubah __'quarkus.platform.version'__ sesuai dengan versi yang diinginkan.
     ```xml
     <properties>
         ...
@@ -70,13 +70,16 @@
 ##
 
 ### Mode Development
-* Untuk menjalankan aplikasi dalam mode development (_hot reload_). Ganti __'{profile}'__ dengan database yang digunakan.
+Untuk menjalankan aplikasi dalam mode development (_hot reload_). 
+* Ganti __'{profile}'__ dengan database yang digunakan.
+* Ganti __'{artifact}'__ sesuai dengan versi ideahut yang digunakan.    
     ```shell
     mvn clean quarkus:dev \
     -Dquarkus.config.locations=application.yaml,application-{profile}.yaml \
-    -Dideahut.system.properties=file:ideahut.properties
+    -Dideahut.system.properties=file:ideahut.properties \
+    -Dquarkus.class-loading.reloadable-artifacts=net.ideahut:ideahut-quarkus-3x,net.ideahut:{artifact}
     ```
-* Dev UI dapat diakses di <http://localhost:5403/q/dev/>.
+Dev UI dapat diakses di <http://localhost:5403/q/dev/>.
     <div align="left">
     <img src="./devui.png" alt="" width="800" />
     </div>
@@ -111,7 +114,7 @@
     ```shell
     export GRAALVM_HOME=/Library/Java/JavaVirtualMachines/aarch64/bellsoft-liberica-vm-full-openjdk25-25.0.5.1/Contents/Home
     export JAVA_HOME=$GRAALVM_HOME
-    export MAVEN_HOME=/opt/macdev/maven/3.9.16
+    export MAVEN_HOME=/opt/macdev/maven/3.10.3
     export PATH=$PATH:$GRAALVM_HOME/bin:$MAVEN_HOME/bin
     ```
 * Masuk ke directory project.
@@ -132,7 +135,7 @@
     ```shell
     $JAVA_HOME/bin/java \
 	-Dquarkus.aot.enabled=true \
-	-Dquarkus.config.locations=application.yaml,application-mysql.yaml \
+	-Dquarkus.config.locations=application.yaml,application-{profile}.yaml \
 	-Dideahut.system.properties=file:ideahut.properties \
 	-Dideahut.invoker.type.default=REFLECT \
 	-agentlib:native-image-agent=config-merge-dir=./src/main/resources/META-INF/native-image \

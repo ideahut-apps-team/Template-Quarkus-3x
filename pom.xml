@@ -448,7 +448,6 @@
 					-J-XX:-UseParallelGC,
 					-J-XX:+UseG1GC,
 					-J-Xmx6g,
-					-R:MaxHeapSize=512m,
 	                -H:+ReportExceptionStackTraces,
 	                -H:+ReportUnsupportedElementsAtRuntime,
 	                -H:+SharedArenaSupport,
